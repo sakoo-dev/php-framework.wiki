@@ -1,66 +1,66 @@
-* [Handler](#Sakoo\Framework\Core\Handler)
+* [Handler](#-sakooframeworkcorehandler)
 
-* [Logger](#Sakoo\Framework\Core\Logger)
+* [Logger](#-sakooframeworkcorelogger)
 
-* [VarDump](#Sakoo\Framework\Core\VarDump)
+* [VarDump](#-sakooframeworkcorevardump)
 
-* [Watcher](#Sakoo\Framework\Core\Watcher)
+* [Watcher](#-sakooframeworkcorewatcher)
 
-* [Watcher\Inotify](#Sakoo\Framework\Core\Watcher\Inotify)
+* [Watcher\Inotify](#-sakooframeworkcorewatcherinotify)
 
-* [Markdown](#Sakoo\Framework\Core\Markdown)
+* [Markdown](#-sakooframeworkcoremarkdown)
 
-* [Path](#Sakoo\Framework\Core\Path)
+* [Path](#-sakooframeworkcorepath)
 
-* [FileSystem\Storages\Local](#Sakoo\Framework\Core\FileSystem\Storages\Local)
+* [FileSystem\Storages\Local](#-sakooframeworkcorefilesystemstorageslocal)
 
-* [FileSystem](#Sakoo\Framework\Core\FileSystem)
+* [FileSystem](#-sakooframeworkcorefilesystem)
 
-* [Assert](#Sakoo\Framework\Core\Assert)
+* [Assert](#-sakooframeworkcoreassert)
 
-* [Assert\Exception](#Sakoo\Framework\Core\Assert\Exception)
+* [Assert\Exception](#-sakooframeworkcoreassertexception)
 
-* [Regex](#Sakoo\Framework\Core\Regex)
+* [Regex](#-sakooframeworkcoreregex)
 
-* [Env](#Sakoo\Framework\Core\Env)
+* [Env](#-sakooframeworkcoreenv)
 
-* [Sakoo\Framework\Core](#Sakoo\Framework\Core)
+* [Sakoo\Framework\Core](#-sakooframeworkcore)
 
-* [Utilities](#Sakoo\Framework\Core\Utilities)
+* [Utilities](#-sakooframeworkcoreutilities)
 
-* [Testing](#Sakoo\Framework\Core\Testing)
+* [Testing](#-sakooframeworkcoretesting)
 
-* [Container](#Sakoo\Framework\Core\Container)
+* [Container](#-sakooframeworkcorecontainer)
 
-* [Container\Exceptions](#Sakoo\Framework\Core\Container\Exceptions)
+* [Container\Exceptions](#-sakooframeworkcorecontainerexceptions)
 
-* [Container\Parameter](#Sakoo\Framework\Core\Container\Parameter)
+* [Container\Parameter](#-sakooframeworkcorecontainerparameter)
 
-* [Doc](#Sakoo\Framework\Core\Doc)
+* [Doc](#-sakooframeworkcoredoc)
 
-* [Doc\Formatters](#Sakoo\Framework\Core\Doc\Formatters)
+* [Doc\Formatters](#-sakooframeworkcoredocformatters)
 
-* [Profiler](#Sakoo\Framework\Core\Profiler)
+* [Profiler](#-sakooframeworkcoreprofiler)
 
-* [Set](#Sakoo\Framework\Core\Set)
+* [Set](#-sakooframeworkcoreset)
 
-* [Exception](#Sakoo\Framework\Core\Exception)
+* [Exception](#-sakooframeworkcoreexception)
 
-* [Str](#Sakoo\Framework\Core\Str)
+* [Str](#-sakooframeworkcorestr)
 
-* [Kernel](#Sakoo\Framework\Core\Kernel)
+* [Kernel](#-sakooframeworkcorekernel)
 
-* [Kernel\Exceptions](#Sakoo\Framework\Core\Kernel\Exceptions)
+* [Kernel\Exceptions](#-sakooframeworkcorekernelexceptions)
 
-* [Clock\Exceptions](#Sakoo\Framework\Core\Clock\Exceptions)
+* [Clock\Exceptions](#-sakooframeworkcoreclockexceptions)
 
-* [Clock](#Sakoo\Framework\Core\Clock)
+* [Clock](#-sakooframeworkcoreclock)
 
-* [ServiceLoader](#Sakoo\Framework\Core\ServiceLoader)
+* [ServiceLoader](#-sakooframeworkcoreserviceloader)
 
-* [Console](#Sakoo\Framework\Core\Console)
+* [Console](#-sakooframeworkcoreconsole)
 
-* [Console\WatcherActions](#Sakoo\Framework\Core\Console\WatcherActions)
+* [Console\WatcherActions](#-sakooframeworkcoreconsolewatcheractions)
 
-* [Console\Commands](#Sakoo\Framework\Core\Console\Commands)
+* [Console\Commands](#-sakooframeworkcoreconsolecommands)
 

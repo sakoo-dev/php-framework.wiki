@@ -4,7 +4,11 @@
 
 ### 🟩 ErrorFormatter
 
-#### How to use the Class: `$errorFormatter = new ErrorFormatter();`
+#### How to use the Class: `$errorFormatter = new ErrorFormatter($errorNumber, $errorString, $errorFile, $errorLine);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public __toString(): string```
 
@@ -42,7 +46,11 @@ PHP Docs will appear here
 
 ### 🟩 LogFormatter
 
-#### How to use the Class: `$logFormatter = new LogFormatter();`
+#### How to use the Class: `$logFormatter = new LogFormatter(string $level, string $message, string $mode, string $env);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public __toString(): string```
 
@@ -56,7 +64,11 @@ PHP Docs will appear here
 
 ### 🟩 VarDump
 
-#### How to use the Class: `$varDump = new VarDump();`
+#### How to use the Class: `$varDump = new VarDump(mixed $value);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public dump(): void```
 
@@ -82,7 +94,11 @@ PHP Docs will appear here
 
 ### 🟩 Watcher
 
-#### How to use the Class: `$watcher = new Watcher();`
+#### How to use the Class: `$watcher = new Watcher(WatcherDriver $driver);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public watch(Finder $finder, FileSystemAction $callback): self```
 
@@ -116,7 +132,11 @@ PHP Docs will appear here
 
 ### 🟩 Event
 
-#### How to use the Class: `$event = new Event();`
+#### How to use the Class: `$event = new Event(File $file, array $event);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public getFile(): File```
 
@@ -150,7 +170,11 @@ PHP Docs will appear here
 
 ### 🟩 File
 
-#### How to use the Class: `$file = new File();`
+#### How to use the Class: `$file = new File(int $id, string $path, FileSystemAction $callback);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public getId(): int```
 
@@ -180,6 +204,10 @@ PHP Docs will appear here
 
 #### How to use the Class: `$inotify = new Inotify();`
 
+PHP Docs will appear here
+
+<br>
+
 #### 🟢 ```public watch(string $file, FileSystemAction $callback): void```
 
 PHP Docs will appear here
@@ -205,6 +233,10 @@ PHP Docs will appear here
 ### 🟩 Markdown
 
 #### How to use the Class: `$markdown = new Markdown();`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public write(string $value): void```
 
@@ -386,7 +418,11 @@ PHP Docs will appear here
 
 ### 🟩 Local
 
-#### How to use the Class: `$local = new Local();`
+#### How to use the Class: `$local = new Local(string $path);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public create(bool $asDirectory): bool```
 
@@ -496,7 +532,11 @@ PHP Docs will appear here
 
 <br>
 
-#### How to use the Class: `$file = new File();`
+#### How to use the Class: `$file = new File(string $path, Disk $storage);`
+
+PHP Docs will appear here
+
+<br>
 
 ### 🟩 Disk
 
@@ -629,6 +669,10 @@ PHP Docs will appear here
 ### 🟩 LazyAssertion
 
 #### How to use the Class: `$lazyAssertion = new LazyAssertion();`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public __call(string $name, array $arguments)```
 
@@ -1026,7 +1070,11 @@ PHP Docs will appear here
 
 ### 🟩 AssertionChain
 
-#### How to use the Class: `$assertionChain = new AssertionChain();`
+#### How to use the Class: `$assertionChain = new AssertionChain(mixed $value);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public __call(string $name, array $arguments)```
 
@@ -1344,7 +1392,11 @@ PHP Docs will appear here
 
 ### 🟩 ExceptionAssertion
 
-#### How to use the Class: `$exceptionAssertion = new ExceptionAssertion();`
+#### How to use the Class: `$exceptionAssertion = new ExceptionAssertion($phpunit, $fn);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public withCode(int $code): static```
 
@@ -1377,6 +1429,10 @@ PHP Docs will appear here
 ### 🟩 Container
 
 #### How to use the Class: `$container = new Container();`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public get(string $id): object```
 
@@ -1426,6 +1482,10 @@ PHP Docs will appear here
 
 #### How to use the Class: `$containerNotFoundException = new ContainerNotFoundException();`
 
+PHP Docs will appear here
+
+<br>
+
 ### 🟥 ClassNotInstantiableException
 
 ---
@@ -1434,7 +1494,11 @@ PHP Docs will appear here
 
 ### 🟩 ParameterSet
 
-#### How to use the Class: `$parameterSet = new ParameterSet();`
+#### How to use the Class: `$parameterSet = new ParameterSet(Container $container);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public resolve(array $parameters): array```
 
@@ -1444,7 +1508,11 @@ PHP Docs will appear here
 
 ### 🟩 Parameter
 
-#### How to use the Class: `$parameter = new Parameter();`
+#### How to use the Class: `$parameter = new Parameter(Container $container);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public resolve(ReflectionParameter $parameter): mixed```
 
@@ -1458,7 +1526,11 @@ PHP Docs will appear here
 
 ### 🟩 Doc
 
-#### How to use the Class: `$doc = new Doc();`
+#### How to use the Class: `$doc = new Doc(Finder $finder, Formatter $formatter, Storage $docFile);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public generate(): void```
 
@@ -1500,7 +1572,11 @@ PHP Docs will appear here
 
 ### 🟩 Profiler
 
-#### How to use the Class: `$profiler = new Profiler();`
+#### How to use the Class: `$profiler = new Profiler(ClockInterface $clock);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public elapsedTime(): int```
 
@@ -1514,7 +1590,11 @@ PHP Docs will appear here
 
 ### 🟩 Set
 
-#### How to use the Class: `$set = new Set();`
+#### How to use the Class: `$set = new Set(array $items);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public __get(string $name): mixed```
 
@@ -1660,7 +1740,11 @@ PHP Docs will appear here
 
 ### 🟩 Str
 
-#### How to use the Class: `$str = new Str();`
+#### How to use the Class: `$str = new Str(string $value);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public length(): int```
 
@@ -1946,7 +2030,11 @@ PHP Docs will appear here
 
 ### 🟩 Assistant
 
-#### How to use the Class: `$assistant = new Assistant();`
+#### How to use the Class: `$assistant = new Assistant(Application $console);`
+
+PHP Docs will appear here
+
+<br>
 
 ---
 
@@ -1954,7 +2042,11 @@ PHP Docs will appear here
 
 ### 🟩 PhpBundler
 
-#### How to use the Class: `$phpBundler = new PhpBundler();`
+#### How to use the Class: `$phpBundler = new PhpBundler(SymfonyStyle $style);`
+
+PHP Docs will appear here
+
+<br>
 
 #### 🟢 ```public fileModified(Event $event)```
 

@@ -1,1 +1,1 @@
-Powered by Sakoo Development Group - 2024
+Powered by Sakoo Development Group - 2025

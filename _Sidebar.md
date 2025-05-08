@@ -1,2 +1,2 @@
-* [Assert](#-sakooframeworkcoreassert)
-* [Assert\Exception](#-sakooframeworkcoreassertexception)
+* [Clock](#-sakooframeworkcoreclock)
+* [Clock\Exceptions](#-sakooframeworkcoreclockexceptions)

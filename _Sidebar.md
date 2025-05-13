@@ -1,2 +1,2 @@
-* [Clock](#-sakooframeworkcoreclock)
-* [Clock\Exceptions](#-sakooframeworkcoreclockexceptions)
+* [Command](#-sakooframeworkcorecommand)
+* [Command\Watcher](#-sakooframeworkcorecommandwatcher)

@@ -1,55 +1,15 @@
 # 📚 Documentation
 
-## 📦 Sakoo\Framework\Core\VarDump
+## 📦 Sakoo\Framework\Core\Container
 
-### 🟢 VarDump
-
----
-
-##### Contract
-
-```php
-public static function dieDump(mixed $vars): never
-```
-
-##### Usage
-
-```php
-VarDump::dieDump($vars)
-```
-
-<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
-
-<br>
-
----
-
-##### Contract
-
-```php
-public static function dump(mixed $vars): void
-```
-
-##### Usage
-
-```php
-VarDump::dump($vars)
-```
-
-<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
-
-<br>
-
-## 📦 Sakoo\Framework\Core\VarDump\Cli
-
-### 🟢 CliDumper
+### 🟢 Container
 
 ---
 
 #### How to use the Class:
 
 ```php
-$cliDumper = new CliDumper(Formatter $formatter)
+$container = new Container(string $cachePath)
 ```
 
 <sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
@@ -61,27 +21,247 @@ $cliDumper = new CliDumper(Formatter $formatter)
 ##### Contract
 
 ```php
-public function dump(mixed $value): void
+public function get(string $id): object
 ```
 
 ##### Usage
 
 ```php
-$cliDumper->dump($value)
+$container->get($id)
+```
+
+<sub><sup>
+	 * @throws \Throwable
+	 * @throws ContainerNotFoundException
+	 </sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function has(string $id): bool
+```
+
+##### Usage
+
+```php
+$container->has($id)
 ```
 
 <sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
 
 <br>
 
-### 🟢 CliFormatter
+---
+
+##### Contract
+
+```php
+public function bind(string $interface, callable|object|string $factory): void
+```
+
+##### Usage
+
+```php
+$container->bind($interface, $factory)
+```
+
+<sub><sup>
+	 * @throws \Throwable
+	 * @throws TypeMismatchException
+	 </sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function singleton(string $interface, callable|object|string $factory): void
+```
+
+##### Usage
+
+```php
+$container->singleton($interface, $factory)
+```
+
+<sub><sup>
+	 * @throws \Throwable
+	 * @throws TypeMismatchException
+	 </sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function resolve(string $interface): object
+```
+
+##### Usage
+
+```php
+$container->resolve($interface)
+```
+
+<sub><sup>
+	 * @throws \ReflectionException
+	 * @throws \Throwable
+	 * @throws ClassNotInstantiableException
+	 * @throws ClassNotFoundException
+	 </sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function new(string $class, array $params): object
+```
+
+##### Usage
+
+```php
+$container->new($class, $params)
+```
+
+<sub><sup>
+	 * @param array<mixed> $params
+	 *
+	 * @throws \ReflectionException
+	 * @throws ClassNotFoundException
+	 * @throws ClassNotInstantiableException
+	 * @throws \Throwable
+	 </sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function clear(): void
+```
+
+##### Usage
+
+```php
+$container->clear()
+```
+
+<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function loadCache(): void
+```
+
+##### Usage
+
+```php
+$container->loadCache()
+```
+
+<sub><sup>
+	 * @throws \Throwable
+	 </sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function flushCache(): bool
+```
+
+##### Usage
+
+```php
+$container->flushCache()
+```
+
+<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function cacheExists(): bool
+```
+
+##### Usage
+
+```php
+$container->cacheExists()
+```
+
+<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
+
+<br>
+
+---
+
+##### Contract
+
+```php
+public function dumpCache(): void
+```
+
+##### Usage
+
+```php
+$container->dumpCache()
+```
+
+<sub><sup>
+	 * @throws \Throwable
+	 * @throws \ReflectionException
+	 * @throws ClassNotInstantiableException
+	 * @throws ClassNotFoundException
+	 </sup></sub>
+
+<br>
+
+## 📦 Sakoo\Framework\Core\Container\Exceptions
+
+### 🟥 ClassNotFoundException
+
+### 🟥 ClassNotInstantiableException
+
+### 🟥 ContainerNotFoundException
+
+### 🟥 TypeMismatchException
+
+## 📦 Sakoo\Framework\Core\Container\Parameter
+
+### 🟢 Parameter
 
 ---
 
 #### How to use the Class:
 
 ```php
-$cliFormatter = new CliFormatter(Output $output)
+$parameter = new Parameter(Container $container)
 ```
 
 <sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
@@ -93,47 +273,32 @@ $cliFormatter = new CliFormatter(Output $output)
 ##### Contract
 
 ```php
-public function format(mixed $value): void
+public function resolve(ReflectionParameter $parameter): mixed
 ```
 
 ##### Usage
 
 ```php
-$cliFormatter->format($value)
+$parameter->resolve($parameter)
 ```
 
-<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
+<sub><sup>
+	 * @throws \Throwable
+	 * @throws \ReflectionException
+	 * @throws ClassNotInstantiableException
+	 * @throws ClassNotFoundException
+	 </sup></sub>
 
 <br>
 
----
-
-##### Contract
-
-```php
-protected function formatType(mixed $value, int $depth): string
-```
-
-##### Usage
-
-```php
-$cliFormatter->formatType($value, $depth)
-```
-
-<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
-
-<br>
-
-## 📦 Sakoo\Framework\Core\VarDump\Http
-
-### 🟢 HttpDumper
+### 🟢 ParameterSet
 
 ---
 
 #### How to use the Class:
 
 ```php
-$httpDumper = new HttpDumper(Formatter $formatter)
+$parameterSet = new ParameterSet(Container $container)
 ```
 
 <sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
@@ -145,48 +310,25 @@ $httpDumper = new HttpDumper(Formatter $formatter)
 ##### Contract
 
 ```php
-public function dump(mixed $value): void
+public function resolve(array $parameters): array
 ```
 
 ##### Usage
 
 ```php
-$httpDumper->dump($value)
+$parameterSet->resolve($parameters)
 ```
 
-<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
-
-<br>
-
-### 🟢 HttpFormatter
-
----
-
-#### How to use the Class:
-
-```php
-$httpFormatter = new HttpFormatter()
-```
-
-<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
-
-<br>
-
----
-
-##### Contract
-
-```php
-public function format(mixed $value): void
-```
-
-##### Usage
-
-```php
-$httpFormatter->format($value)
-```
-
-<sub><sup>PHP Docs will appear here for describing methods functionality and their signature</sup></sub>
+<sub><sup>
+	 * @param array<\ReflectionParameter> $parameters
+	 *
+	 * @return list<mixed>
+	 *
+	 * @throws \ReflectionException
+	 * @throws ClassNotFoundException
+	 * @throws ClassNotInstantiableException
+	 * @throws \Throwable
+	 </sup></sub>
 
 <br>
 

@@ -2660,10 +2660,6 @@ public static function load(Storage $file): void
 Env::load($file)
 ```
 
-## 📦 Sakoo\Framework\Core
-
-### 🟢 Constants
-
 ## 📦 Sakoo\Framework\Core\Testing
 
 ### 🟢 ExceptionAssertion

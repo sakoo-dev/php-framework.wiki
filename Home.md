@@ -6616,13 +6616,13 @@ $kernel->isInProductionEnv();
 
 ## 📦 Sakoo\Framework\Core\Kernel\Exceptions
 
-### 🟥 IlegalKernelDestroyException
+### 🟥 IllegalKernelDestroyException
 
-<sub><sup>Thrown when kernel() or Kernel::getInstance() is called before Kernel::prepare() and Kernel::run() have completed. </sup></sub>
+<sub><sup>Thrown when {@see Kernel::destroy()} is called outside of Test mode. </sup></sub>
 
 
 
-<sub><sup>Any code that resolves the kernel or the container during the bootstrap phase — before the singleton instance is populated — will receive this exception rather than a silent null-dereference. It serves as an explicit signal that the application boot order has been violated. </sup></sub>
+<sub><sup>Destroying the kernel in Console or HTTP mode would leave the application in a broken state where all global helpers (kernel(), container(), resolve()) throw {@see KernelIsNotStartedException}. This exception prevents accidental destruction of a running production or console kernel. </sup></sub>
 
 
 

@@ -969,19 +969,19 @@ $local->append($data);
 
 ### - `readLines` Function
 
-<sub><sup>Reads the file into an ordered array of lines. Throws when the path does not exist or is a directory. </sup></sub>
+<sub><sup>Reads the file into an ordered array of lines. </sup></sub>
 
 
 
-<sub><sup>@return false|string[] </sup></sub>
+<sub><sup>@return string[] </sup></sub>
 
 
 
-> @throws InvalidArgumentException
+> @throws InvalidArgumentException when the path does not exist, is a directory, or is not readable
 
 ```php
 // --- Contract
-public function readLines(): array|false
+public function readLines(): array
 // --- Usage
 $local->readLines();
 ```
@@ -992,7 +992,7 @@ $local->readLines();
 
 
 
-<sub><sup>Returns an associative array with the sliced content string, total line count, resolved from/to boundaries, and whether the result was truncated by $maxChars. Returns false when the file cannot be read. </sup></sub>
+<sub><sup>Returns a FileChunk DTO with the sliced content string, total line count, resolved from/to boundaries, and whether the result was truncated by $maxChars. </sup></sub>
 
 
 
@@ -1000,22 +1000,18 @@ $local->readLines();
 
 
 
-<sub><sup>@return array{content: string, totalLines: int, from: int, to: int, truncated: bool}|false </sup></sub>
-
-
-
 > @throws InvalidArgumentException
 
 ```php
 // --- Contract
-public function readChunk(int $from, int $to, int $maxChars): array|false
+public function readChunk(int $from, int $to, int $maxChars): FileChunk
 // --- Usage
 $local->readChunk($from, $to, $maxChars);
 ```
 
 ### - `readChunkText` Function
 
-<sub><sup>Convenience wrapper around readChunk() that returns just the text content. Appends a truncation notice when the result was capped by $maxChars. Returns false when the file cannot be read. </sup></sub>
+<sub><sup>Convenience wrapper around readChunk() that returns just the text content. Appends a truncation notice when the result was capped by $maxChars. </sup></sub>
 
 
 
@@ -1027,7 +1023,7 @@ $local->readChunk($from, $to, $maxChars);
 
 ```php
 // --- Contract
-public function readChunkText(int $from, int $to, int $maxChars): string|false
+public function readChunkText(int $from, int $to, int $maxChars): string
 // --- Usage
 $local->readChunkText($from, $to, $maxChars);
 ```
@@ -1038,7 +1034,7 @@ $local->readChunkText($from, $to, $maxChars);
 
 
 
-<sub><sup>Useful for reading log files where the most recent entries are at the bottom. Returns false when the file cannot be read. </sup></sub>
+<sub><sup>Useful for reading log files where the most recent entries are at the bottom. </sup></sub>
 
 
 
@@ -1046,15 +1042,11 @@ $local->readChunkText($from, $to, $maxChars);
 
 
 
-<sub><sup>@return false|string[] </sup></sub>
-
-
-
 > @throws InvalidArgumentException
 
 ```php
 // --- Contract
-public function readTail(int $limit): array|false
+public function readTail(int $limit): FileTail
 // --- Usage
 $local->readTail($limit);
 ```
@@ -1131,6 +1123,22 @@ public static function open(Disk $storage, string $path): Storage
 File::open($storage, $path);
 ```
 
+### 🟢 FileTail
+
+<sub><sup>Immutable value object representing trailing lines read from a file. </sup></sub>
+
+
+
+<sub><sup>Returned by {@see Storage::readTail()} to replace the former unstructured array. Lines are in reverse-chronological order (newest first). </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$fileTail = new FileTail(array $lines);
+```
+
 ### 🟢 Disk
 
 <sub><sup>Enumerates the available filesystem storage backends. </sup></sub>
@@ -1164,6 +1172,26 @@ $disk = Disk::from(string|int $value);
 
 ```php
 $disk = Disk::tryFrom(string|int $value);
+```
+
+### 🟢 FileChunk
+
+<sub><sup>Immutable value object representing a slice of lines read from a file. </sup></sub>
+
+
+
+<sub><sup>Returned by {@see Storage::readChunk()} to replace the former unstructured associative array. Each property maps 1-to-1 to the previous array keys: </sup></sub>
+
+
+
+<sub><sup>&#039;content&#039;    → $content &#039;totalLines&#039; → $totalLines &#039;from&#039;       → $from &#039;to&#039;         → $to &#039;truncated&#039;  → $truncated </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$fileChunk = new FileChunk(string $content, int $totalLines, int $from, int $to, bool $truncated);
 ```
 
 ### 🟢 Permission
@@ -3636,6 +3664,10 @@ $markdown->get();
 
 
 
+<sub><sup>Static path-guarding methods ({@see guard()}, {@see guardMany()}) validate and resolve filesystem paths to ensure they stay inside the project root, preventing path-traversal attacks (e.g. `../../etc/passwd`). </sup></sub>
+
+
+
 <sub><sup>getFiles() returns an array of SplFileObject instances ready for further inspection, while find() returns raw pathname strings for callers that need the paths only. </sup></sub>
 
 
@@ -3648,6 +3680,56 @@ $markdown->get();
 
 ```php
 $fileFinder = new FileFinder(string $path);
+```
+
+### - `guard` Function
+
+<sub><sup>Resolves $path to an absolute path and asserts it lives under the project root. </sup></sub>
+
+
+
+<sub><sup>Resolution strategy: 1. Relative paths are prefixed with the project root. 2. realpath() is used when the target exists (catches symlink escapes). 3. For non-existent targets, the nearest existing parent is resolved with realpath() to catch symlink escapes before appending missing segments. 4. Manual normalisation strips `.` and `..` segments when no parent exists. 5. The resolved absolute path must start with the project root prefix. </sup></sub>
+
+
+
+<sub><sup>@param string $path relative or absolute filesystem path </sup></sub>
+
+
+
+<sub><sup>@return string the resolved absolute path guaranteed to be within the project </sup></sub>
+
+
+
+> @throws InvalidArgumentException when the resolved path escapes the project root
+
+```php
+// --- Contract
+public static function guard(string $path): string
+// --- Usage
+FileFinder::guard($path);
+```
+
+### - `guardMany` Function
+
+<sub><sup>Guards an array of paths and returns the resolved array. </sup></sub>
+
+
+
+<sub><sup>@param string[] $paths list of relative or absolute paths </sup></sub>
+
+
+
+<sub><sup>@return string[] resolved absolute paths </sup></sub>
+
+
+
+> @throws InvalidArgumentException when any path escapes the project root
+
+```php
+// --- Contract
+public static function guardMany(array $paths): array
+// --- Usage
+FileFinder::guardMany($paths);
 ```
 
 ### - `pattern` Function

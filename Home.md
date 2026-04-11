@@ -3813,6 +3813,502 @@ $fpmTransportRequest->toPsrRequest();
 
 ## 📦 Sakoo\Framework\Core\Http
 
+### 🟢 HttpRequest
+
+<sub><sup>Developer-friendly wrapper around a PSR-7 ServerRequestInterface. </sup></sub>
+
+
+
+<sub><sup>Provides typed, convenient accessors for every part of an HTTP request (input, query, headers, cookies, files, path parameters, method, URL) without requiring the developer to work with the PSR interfaces directly. </sup></sub>
+
+
+
+<sub><sup>The underlying PSR-7 request is always available via psrRequest() for cases where the raw interface is needed (e.g. middleware interop). </sup></sub>
+
+
+
+<sub><sup>HttpRequest is immutable (readonly) — the withPsr() and withAttribute() methods return new instances wrapping the modified PSR-7 request. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$httpRequest = new HttpRequest(ServerRequestInterface $request);
+```
+
+### - `psrRequest` Function
+
+<sub><sup>Returns the underlying PSR-7 ServerRequestInterface. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function psrRequest(): ServerRequestInterface
+// --- Usage
+$httpRequest->psrRequest();
+```
+
+### - `withPsr` Function
+
+<sub><sup>Returns a new HttpRequest wrapping a different PSR-7 request. Used in middleware to forward a modified request down the pipeline while staying in the HttpRequest world. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withPsr(ServerRequestInterface $request): self
+// --- Usage
+$httpRequest->withPsr($request);
+```
+
+### - `withAttribute` Function
+
+<sub><sup>Returns a new HttpRequest with an added request attribute. Convenience shorthand for withPsr($request-&gt;psrRequest()-&gt;withAttribute(...)). </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withAttribute(string $name, mixed $value): self
+// --- Usage
+$httpRequest->withAttribute($name, $value);
+```
+
+### - `method` Function
+
+<sub><sup>Returns the HTTP method (GET, POST, PUT, etc.). </sup></sub>
+
+
+
+```php
+// --- Contract
+public function method(): string
+// --- Usage
+$httpRequest->method();
+```
+
+### - `isMethod` Function
+
+<sub><sup>Returns true when the request method matches $method (case-insensitive). </sup></sub>
+
+
+
+```php
+// --- Contract
+public function isMethod(string $method): bool
+// --- Usage
+$httpRequest->isMethod($method);
+```
+
+### - `path` Function
+
+<sub><sup>Returns the request path without query string (e.g. &quot;/users/42&quot;). </sup></sub>
+
+
+
+```php
+// --- Contract
+public function path(): string
+// --- Usage
+$httpRequest->path();
+```
+
+### - `url` Function
+
+<sub><sup>Returns the full URL including scheme, host, path, and query string. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function url(): string
+// --- Usage
+$httpRequest->url();
+```
+
+### - `scheme` Function
+
+<sub><sup>Returns the URI scheme (&quot;http&quot; or &quot;https&quot;). </sup></sub>
+
+
+
+```php
+// --- Contract
+public function scheme(): string
+// --- Usage
+$httpRequest->scheme();
+```
+
+### - `host` Function
+
+<sub><sup>Returns the host name from the URI (e.g. &quot;example.com&quot;). </sup></sub>
+
+
+
+```php
+// --- Contract
+public function host(): string
+// --- Usage
+$httpRequest->host();
+```
+
+### - `port` Function
+
+<sub><sup>Returns the port number, or null when using a standard port. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function port(): int
+// --- Usage
+$httpRequest->port();
+```
+
+### - `isSecure` Function
+
+<sub><sup>Returns true when the request was made over HTTPS. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function isSecure(): bool
+// --- Usage
+$httpRequest->isSecure();
+```
+
+### - `input` Function
+
+<sub><sup>Returns a value from the parsed body (POST data), falling back to the query string, then to $default. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function input(string $key, mixed $default): mixed
+// --- Usage
+$httpRequest->input($key, $default);
+```
+
+### - `all` Function
+
+<sub><sup>Returns all input data merged from the parsed body and query parameters. </sup></sub>
+
+
+
+<sub><sup>@return array&lt;string, mixed&gt; </sup></sub>
+
+
+
+```php
+// --- Contract
+public function all(): array
+// --- Usage
+$httpRequest->all();
+```
+
+### - `has` Function
+
+<sub><sup>Returns true when the input key exists in parsed body or query params. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function has(string $key): bool
+// --- Usage
+$httpRequest->has($key);
+```
+
+### - `query` Function
+
+<sub><sup>Returns a query string parameter by name, or $default when absent. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function query(string $key, mixed $default): mixed
+// --- Usage
+$httpRequest->query($key, $default);
+```
+
+### - `queryAll` Function
+
+<sub><sup>Returns all query string parameters. </sup></sub>
+
+
+
+<sub><sup>@return array&lt;string, mixed&gt; </sup></sub>
+
+
+
+```php
+// --- Contract
+public function queryAll(): array
+// --- Usage
+$httpRequest->queryAll();
+```
+
+### - `header` Function
+
+<sub><sup>Returns a header value as a single string, or $default when absent. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function header(string $name, string $default): string
+// --- Usage
+$httpRequest->header($name, $default);
+```
+
+### - `headers` Function
+
+<sub><sup>Returns all values for a given header as an array. </sup></sub>
+
+
+
+<sub><sup>@return string[] </sup></sub>
+
+
+
+```php
+// --- Contract
+public function headers(string $name): array
+// --- Usage
+$httpRequest->headers($name);
+```
+
+### - `hasHeader` Function
+
+<sub><sup>Returns true when the request has the given header. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function hasHeader(string $name): bool
+// --- Usage
+$httpRequest->hasHeader($name);
+```
+
+### - `bearerToken` Function
+
+<sub><sup>Returns the Bearer token from the Authorization header, or null when no Bearer token is present. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function bearerToken(): string
+// --- Usage
+$httpRequest->bearerToken();
+```
+
+### - `cookie` Function
+
+<sub><sup>Returns a cookie value by name, or $default when absent. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function cookie(string $name, string $default): string
+// --- Usage
+$httpRequest->cookie($name, $default);
+```
+
+### - `cookies` Function
+
+<sub><sup>Returns all cookies as a key-value array. </sup></sub>
+
+
+
+<sub><sup>@return array&lt;string, string&gt; </sup></sub>
+
+
+
+```php
+// --- Contract
+public function cookies(): array
+// --- Usage
+$httpRequest->cookies();
+```
+
+### - `routeParam` Function
+
+<sub><sup>Returns a route parameter (request attribute) by name, or $default. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function routeParam(string $name, mixed $default): mixed
+// --- Usage
+$httpRequest->routeParam($name, $default);
+```
+
+### - `routeParams` Function
+
+<sub><sup>Returns all route parameters (request attributes). </sup></sub>
+
+
+
+<sub><sup>@return array&lt;string, mixed&gt; </sup></sub>
+
+
+
+```php
+// --- Contract
+public function routeParams(): array
+// --- Usage
+$httpRequest->routeParams();
+```
+
+### - `file` Function
+
+<sub><sup>Returns a single uploaded file by form field name, or null when absent. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function file(string $name): UploadedFileInterface
+// --- Usage
+$httpRequest->file($name);
+```
+
+### - `files` Function
+
+<sub><sup>Returns all uploaded files. </sup></sub>
+
+
+
+<sub><sup>@return array&lt;mixed&gt; </sup></sub>
+
+
+
+```php
+// --- Contract
+public function files(): array
+// --- Usage
+$httpRequest->files();
+```
+
+### - `hasFile` Function
+
+<sub><sup>Returns true when the uploaded file for the given field exists. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function hasFile(string $name): bool
+// --- Usage
+$httpRequest->hasFile($name);
+```
+
+### - `body` Function
+
+<sub><sup>Returns the raw request body as a string. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function body(): string
+// --- Usage
+$httpRequest->body();
+```
+
+### - `json` Function
+
+<sub><sup>Decodes the request body as JSON and returns the result. </sup></sub>
+
+
+
+<sub><sup>@return array&lt;string, mixed&gt; </sup></sub>
+
+
+
+> @throws \JsonException
+
+```php
+// --- Contract
+public function json(): array
+// --- Usage
+$httpRequest->json();
+```
+
+### - `contentType` Function
+
+<sub><sup>Returns the Content-Type header value, or an empty string. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function contentType(): string
+// --- Usage
+$httpRequest->contentType();
+```
+
+### - `isJson` Function
+
+<sub><sup>Returns true when the Content-Type indicates a JSON payload. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function isJson(): bool
+// --- Usage
+$httpRequest->isJson();
+```
+
+### - `ip` Function
+
+<sub><sup>Returns the client IP address from the server parameters. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function ip(): string
+// --- Usage
+$httpRequest->ip();
+```
+
+### - `userAgent` Function
+
+<sub><sup>Returns the value of the User-Agent header, or an empty string. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function userAgent(): string
+// --- Usage
+$httpRequest->userAgent();
+```
+
+### - `server` Function
+
+<sub><sup>Returns a server parameter by key, or $default. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function server(string $key, mixed $default): mixed
+// --- Usage
+$httpRequest->server($key, $default);
+```
+
 ### 🟢 Response
 
 <sub><sup>Immutable PSR-7 HTTP response. </sup></sub>
@@ -3989,6 +4485,276 @@ $response->withBody($body);
 protected function getHeaderBag(): HeaderBag
 // --- Usage
 $response->getHeaderBag();
+```
+
+### 🟢 HttpResponse
+
+<sub><sup>Fluent response builder that wraps the immutable PSR-7 Response. </sup></sub>
+
+
+
+<sub><sup>Provides developer-friendly factory methods for the most common response types (JSON, plain text, HTML, redirects, no-content) and fluent mutators for headers, cookies, and status codes. Every mutation returns the same HttpResponse instance — it rebuilds the internal PSR-7 Response on each call so the builder itself stays mutable and chainable while the underlying PSR-7 object remains immutable. </sup></sub>
+
+
+
+<sub><sup>The final PSR-7 ResponseInterface is obtained via toPsrResponse() and is what the Router returns to the middleware pipeline. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$httpResponse = new HttpResponse(int $statusCode, string $reasonPhrase);
+```
+
+### - `fromPsr` Function
+
+<sub><sup>Wraps an existing PSR-7 ResponseInterface in an HttpResponse. Used by the Middleware base class to convert the downstream PSR-7 response back into the fluent builder so middleware can chain withHeader(), withStatus(), etc. </sup></sub>
+
+
+
+```php
+// --- Contract
+public static function fromPsr(ResponseInterface $response): self
+// --- Usage
+HttpResponse::fromPsr($response);
+```
+
+### - `json` Function
+
+<sub><sup>Creates a JSON response with the given data and status code. </sup></sub>
+
+
+
+<sub><sup>@param array&lt;mixed&gt;|object $data </sup></sub>
+
+
+
+> @throws \JsonException
+
+```php
+// --- Contract
+public static function json(object|array $data, int $status): self
+// --- Usage
+HttpResponse::json($data, $status);
+```
+
+### - `text` Function
+
+<sub><sup>Creates a plain text response with the given content and status code. </sup></sub>
+
+
+
+```php
+// --- Contract
+public static function text(string $content, int $status): self
+// --- Usage
+HttpResponse::text($content, $status);
+```
+
+### - `html` Function
+
+<sub><sup>Creates an HTML response with the given content and status code. </sup></sub>
+
+
+
+```php
+// --- Contract
+public static function html(string $content, int $status): self
+// --- Usage
+HttpResponse::html($content, $status);
+```
+
+### - `redirect` Function
+
+<sub><sup>Creates a redirect response (302 by default) to the given URL. </sup></sub>
+
+
+
+```php
+// --- Contract
+public static function redirect(string $url, int $status): self
+// --- Usage
+HttpResponse::redirect($url, $status);
+```
+
+### - `noContent` Function
+
+<sub><sup>Creates a 204 No Content response with an empty body. </sup></sub>
+
+
+
+```php
+// --- Contract
+public static function noContent(): self
+// --- Usage
+HttpResponse::noContent();
+```
+
+### - `created` Function
+
+<sub><sup>Creates a 201 Created response, optionally with a Location header and JSON body. </sup></sub>
+
+
+
+<sub><sup>@param null|array&lt;mixed&gt;|object $data </sup></sub>
+
+
+
+> @throws \JsonException
+
+```php
+// --- Contract
+public static function created(string $location, object|array|null $data): self
+// --- Usage
+HttpResponse::created($location, $data);
+```
+
+### - `status` Function
+
+<sub><sup>Returns the HTTP status code. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function status(): int
+// --- Usage
+$httpResponse->status();
+```
+
+### - `withStatus` Function
+
+<sub><sup>Sets the HTTP status code. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withStatus(int $code, string $reasonPhrase): self
+// --- Usage
+$httpResponse->withStatus($code, $reasonPhrase);
+```
+
+### - `header` Function
+
+<sub><sup>Returns a header value as a string, or $default when absent. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function header(string $name, string $default): string
+// --- Usage
+$httpResponse->header($name, $default);
+```
+
+### - `hasHeader` Function
+
+<sub><sup>Returns true when the response has the given header. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function hasHeader(string $name): bool
+// --- Usage
+$httpResponse->hasHeader($name);
+```
+
+### - `withHeader` Function
+
+<sub><sup>Sets a response header, replacing any existing value. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withHeader(string $name, string $value): self
+// --- Usage
+$httpResponse->withHeader($name, $value);
+```
+
+### - `withAddedHeader` Function
+
+<sub><sup>Appends a value to an existing response header. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withAddedHeader(string $name, string $value): self
+// --- Usage
+$httpResponse->withAddedHeader($name, $value);
+```
+
+### - `withoutHeader` Function
+
+<sub><sup>Removes a response header. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withoutHeader(string $name): self
+// --- Usage
+$httpResponse->withoutHeader($name);
+```
+
+### - `withBody` Function
+
+<sub><sup>Sets the response body from a string. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withBody(string $content): self
+// --- Usage
+$httpResponse->withBody($content);
+```
+
+### - `withCookie` Function
+
+<sub><sup>Appends a Set-Cookie header following RFC 6265. </sup></sub>
+
+
+
+<sub><sup>@param array&lt;string, mixed&gt; $options Supports: path, domain, secure, httponly, samesite, expires, maxage </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withCookie(string $name, string $value, array $options): self
+// --- Usage
+$httpResponse->withCookie($name, $value, $options);
+```
+
+### - `withCacheControl` Function
+
+<sub><sup>Sets the Cache-Control header. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withCacheControl(string $directive): self
+// --- Usage
+$httpResponse->withCacheControl($directive);
+```
+
+### - `toPsrResponse` Function
+
+<sub><sup>Returns the underlying PSR-7 ResponseInterface. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function toPsrResponse(): ResponseInterface
+// --- Usage
+$httpResponse->toPsrResponse();
 ```
 
 ### 🟢 Stream
@@ -4834,29 +5600,6 @@ public function withoutHeader(string $name): self
 $headerBag->withoutHeader($name);
 ```
 
-### 🟢 HttpServiceLoader
-
-<sub><sup>Registers all HTTP module bindings into the container. </sup></sub>
-
-
-
-<sub><sup>Wires the PSR-17 factory interfaces to HttpFactory, registers the Router as a singleton, and binds transport contracts. Transport implementations (FPM or Swoole) are not bound here — they are selected at the entry point level since they depend on runtime context that is not available at ServiceLoader time. </sup></sub>
-
-
-
-### - `load` Function
-
-<sub><sup>Registers HTTP factory, router, and transport bindings. </sup></sub>
-
-
-
-```php
-// --- Contract
-public function load(Container $container): void
-// --- Usage
-$httpServiceLoader->load($container);
-```
-
 ### 🟢 ServerRequest
 
 <sub><sup>Immutable PSR-7 incoming server-side HTTP request. </sup></sub>
@@ -5264,14 +6007,18 @@ $methodNotAllowedException->getAllowedMethods();
 
 
 
-<sub><sup>Binds an HTTP method and a URI pattern to a handler class name. The pattern supports named placeholders in the form {name} which are captured as request attributes during matching. </sup></sub>
+<sub><sup>Binds an HTTP method and a URI pattern to a controller action. The handler is always a class name; the optional action specifies which method to call. When action is null, the controller&#039;s __invoke() is used (single-action). </sup></sub>
+
+
+
+<sub><sup>The pattern supports named placeholders in the form {name} which are captured as request attributes during matching. </sup></sub>
 
 
 
 #### How to use the Class:
 
 ```php
-$route = new Route(HttpMethod $method, string $pattern, string $handler, array $middleware);
+$route = new Route(HttpMethod $method, string $pattern, string $handler, string $action, array $middleware);
 ```
 
 ### - `match` Function
@@ -5293,15 +6040,31 @@ $route->match($path);
 
 ### 🟢 Router
 
-<sub><sup>Typed route registry with method+pattern→handler mapping. </sup></sub>
+<sub><sup>Typed route registry with method+pattern→controller mapping. </sup></sub>
 
 
 
-<sub><sup>Routes are registered via convenience methods (get, post, put, patch, delete) or the generic addRoute(). Each route maps an HTTP method and a URI pattern to a PSR-15 RequestHandlerInterface class name that is resolved from the container at dispatch time. </sup></sub>
+<sub><sup>Routes are registered via convenience methods (get, post, put, patch, delete) or the generic addRoute(). Each route maps an HTTP method and a URI pattern to a controller class (single-action invokable) or a [Controller, &#039;method&#039;] pair (multi-action), resolved from the container at dispatch time. </sup></sub>
 
 
 
-<sub><sup>The Router itself implements RequestHandlerInterface so it can serve as the terminal handler in a middleware pipeline. When handle() is called, it matches the request against registered routes, injects path parameters as request attributes, resolves the handler, and dispatches any per-route middleware before invoking the handler. </sup></sub>
+<sub><sup>Trailing slashes are normalised automatically — /users and /users/ resolve to the same route. The root path / is preserved as-is. </sup></sub>
+
+
+
+<sub><sup>Route handler formats: </sup></sub>
+
+
+
+<sub><sup>Single-action — calls __invoke() $router-&gt;get(&#039;/health&#039;, HealthCheckController::class); </sup></sub>
+
+
+
+<sub><sup>Multi-action — calls the named method $router-&gt;get(&#039;/users&#039;, [UserController::class, &#039;index&#039;]); $router-&gt;get(&#039;/users/{id}&#039;, [UserController::class, &#039;show&#039;]); $router-&gt;post(&#039;/users&#039;, [UserController::class, &#039;store&#039;]); </sup></sub>
+
+
+
+<sub><sup>The Router itself implements RequestHandlerInterface so it can serve as the terminal handler in a middleware pipeline. </sup></sub>
 
 
 
@@ -5311,65 +6074,65 @@ $route->match($path);
 
 ### - `get` Function
 
-<sub><sup>@param class-string&lt;RequestHandlerInterface&gt;    $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt; $middleware </sup></sub>
+<sub><sup>@param array{0: class-string, 1: string}|class-string $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt;       $middleware </sup></sub>
 
 
 
 ```php
 // --- Contract
-public function get(string $pattern, string $handler, array $middleware): void
+public function get(string $pattern, array|string $handler, array $middleware): void
 // --- Usage
 $router->get($pattern, $handler, $middleware);
 ```
 
 ### - `post` Function
 
-<sub><sup>@param class-string&lt;RequestHandlerInterface&gt;    $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt; $middleware </sup></sub>
+<sub><sup>@param array{0: class-string, 1: string}|class-string $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt;       $middleware </sup></sub>
 
 
 
 ```php
 // --- Contract
-public function post(string $pattern, string $handler, array $middleware): void
+public function post(string $pattern, array|string $handler, array $middleware): void
 // --- Usage
 $router->post($pattern, $handler, $middleware);
 ```
 
 ### - `put` Function
 
-<sub><sup>@param class-string&lt;RequestHandlerInterface&gt;    $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt; $middleware </sup></sub>
+<sub><sup>@param array{0: class-string, 1: string}|class-string $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt;       $middleware </sup></sub>
 
 
 
 ```php
 // --- Contract
-public function put(string $pattern, string $handler, array $middleware): void
+public function put(string $pattern, array|string $handler, array $middleware): void
 // --- Usage
 $router->put($pattern, $handler, $middleware);
 ```
 
 ### - `patch` Function
 
-<sub><sup>@param class-string&lt;RequestHandlerInterface&gt;    $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt; $middleware </sup></sub>
+<sub><sup>@param array{0: class-string, 1: string}|class-string $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt;       $middleware </sup></sub>
 
 
 
 ```php
 // --- Contract
-public function patch(string $pattern, string $handler, array $middleware): void
+public function patch(string $pattern, array|string $handler, array $middleware): void
 // --- Usage
 $router->patch($pattern, $handler, $middleware);
 ```
 
 ### - `delete` Function
 
-<sub><sup>@param class-string&lt;RequestHandlerInterface&gt;    $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt; $middleware </sup></sub>
+<sub><sup>@param array{0: class-string, 1: string}|class-string $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt;       $middleware </sup></sub>
 
 
 
 ```php
 // --- Contract
-public function delete(string $pattern, string $handler, array $middleware): void
+public function delete(string $pattern, array|string $handler, array $middleware): void
 // --- Usage
 $router->delete($pattern, $handler, $middleware);
 ```
@@ -5380,13 +6143,13 @@ $router->delete($pattern, $handler, $middleware);
 
 
 
-<sub><sup>@param class-string&lt;RequestHandlerInterface&gt;    $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt; $middleware </sup></sub>
+<sub><sup>@param array{0: class-string, 1: string}|class-string $handler @param array&lt;class-string&lt;MiddlewareInterface&gt;&gt;       $middleware </sup></sub>
 
 
 
 ```php
 // --- Contract
-public function addRoute(HttpMethod $method, string $pattern, string $handler, array $middleware): void
+public function addRoute(HttpMethod $method, string $pattern, array|string $handler, array $middleware): void
 // --- Usage
 $router->addRoute($method, $pattern, $handler, $middleware);
 ```
@@ -5410,11 +6173,11 @@ $router->group($middleware, $callback);
 
 ### - `handle` Function
 
-<sub><sup>Matches the request against registered routes and dispatches the handler. </sup></sub>
+<sub><sup>Matches the request against registered routes and dispatches the controller. </sup></sub>
 
 
 
-<sub><sup>Path parameters captured from the route pattern are injected as request attributes before the handler is invoked. Per-route middleware is run before the handler via a MiddlewarePipeline. </sup></sub>
+<sub><sup>Trailing slashes are stripped before matching so /path and /path/ resolve identically. The root path / is preserved. </sup></sub>
 
 
 
@@ -5431,7 +6194,7 @@ $router->handle($request);
 
 ### - `getRoutes` Function
 
-<sub><sup>Returns all registered routes. Used by the HttpServiceLoader for route discovery and debugging tools. </sup></sub>
+<sub><sup>Returns all registered routes. </sup></sub>
 
 
 
@@ -7455,15 +8218,15 @@ $watchCommand->getApplication();
 
 ### 🟢 Profiler
 
-<sub><sup>Millisecond-precision profiler backed by a PSR-20 ClockInterface. </sup></sub>
+<sub><sup>Millisecond-precision profiler with request concurrency tracking. </sup></sub>
 
 
 
-<sub><sup>Timestamps are captured in Unix milliseconds (seconds × 1000 + milliseconds) by formatting the ClockInterface::now() result with the &#039;Uv&#039; format string, where &#039;U&#039; is Unix epoch seconds and &#039;v&#039; is milliseconds. This approach keeps the implementation fully deterministic in tests when the clock is pinned via Clock::setTestNow(). </sup></sub>
+<sub><sup>Timestamps are captured in Unix milliseconds via ClockInterface for deterministic test control. High-resolution timing uses hrtime(true) for sub-millisecond precision without DateTimeImmutable allocation. </sup></sub>
 
 
 
-<sub><sup>Multiple concurrent timings can coexist by using distinct key strings. Keys are not validated — callers must ensure they call start() before elapsedTime() for any given key to avoid an undefined array key error. </sup></sub>
+<sub><sup>The concurrency counter tracks active/peak/total requests at the process level. Under Swoole&#039;s single-threaded cooperative model, a simple int is safe — coroutine switches only happen at yield points, never mid-opcode. </sup></sub>
 
 
 
@@ -7497,6 +8260,72 @@ $profiler->start($key);
 public function elapsedTime(string $key): int
 // --- Usage
 $profiler->elapsedTime($key);
+```
+
+### - `hrtimeNs` Function
+
+<sub><sup>Returns nanosecond-precision monotonic timestamp via hrtime. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function hrtimeNs(): int
+// --- Usage
+$profiler->hrtimeNs();
+```
+
+### - `requestStarted` Function
+
+<sub><sup>Increments the active request counter and updates peak. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function requestStarted(): void
+// --- Usage
+$profiler->requestStarted();
+```
+
+### - `requestFinished` Function
+
+<sub><sup>Decrements the active request counter. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function requestFinished(): void
+// --- Usage
+$profiler->requestFinished();
+```
+
+### - `activeRequests` Function
+
+```php
+// --- Contract
+public function activeRequests(): int
+// --- Usage
+$profiler->activeRequests();
+```
+
+### - `peakRequests` Function
+
+```php
+// --- Contract
+public function peakRequests(): int
+// --- Usage
+$profiler->peakRequests();
+```
+
+### - `totalRequests` Function
+
+```php
+// --- Contract
+public function totalRequests(): int
+// --- Usage
+$profiler->totalRequests();
 ```
 
 ## 📦 Sakoo\Framework\Core\Set\Exceptions
@@ -8700,7 +9529,7 @@ $varDumpLoader->load($container);
 
 
 
-<sub><sup>- LoggerInterface  → FileLogger    (singleton — one logger per process) - Markup           → Markdown      (transient — stateless renderer) - ClockInterface   → Clock         (transient — PSR-20 clock) - Stringable       → Str           (transient — fluent string wrapper) - ProfilerInterface→ Profiler      (transient — millisecond profiler) - ContainerInterface→ Container    (transient — self-reference for code that needs the container via its interface) </sup></sub>
+<sub><sup>- LoggerInterface   → FileLogger    (singleton — one logger per process) - ProfilerInterface → Profiler      (singleton — process-scoped concurrency tracker) - ContainerInterface→ Container     (singleton — self-reference) - Markup            → Markdown      (transient — stateless renderer) - ClockInterface    → Clock         (transient — PSR-20 clock) - Stringable        → Str           (transient — fluent string wrapper) </sup></sub>
 
 
 
@@ -8758,21 +9587,34 @@ $watcherLoader->load($container);
 
 
 
-<sub><sup>Wires PSR-17 factory interfaces to the unified HttpFactory and registers the Router as a singleton so route definitions accumulate across module bootstrap files. </sup></sub>
-
-
-
-<sub><sup>Transport bindings (TransportRequest, ResponseEmitter) are intentionally left unbound here — they must be registered by the entry point (FPM or Swoole) because the concrete implementation depends on the active runtime. </sup></sub>
+<sub><sup>Wires the PSR-17 factory interfaces to HttpFactory and registers the Router as a singleton. After bindings are registered, discovers and loads route files from all app modules by scanning app/{Module}/routes.php. </sup></sub>
 
 
 
 ### - `load` Function
+
+<sub><sup>Registers HTTP factory, router, and transport bindings, then loads route definitions from all app modules. </sup></sub>
+
+
 
 ```php
 // --- Contract
 public function load(Container $container): void
 // --- Usage
 $httpServiceLoader->load($container);
+```
+
+### - `loadRoutes` Function
+
+<sub><sup>Scans all subdirectories of $appDir for routes.php files and invokes each with the Router instance. Called after the container is fully populated so handlers can be resolved. </sup></sub>
+
+
+
+```php
+// --- Contract
+public static function loadRoutes(Router $router, string $appDir): void
+// --- Usage
+HttpServiceLoader::loadRoutes($router, $appDir);
 ```
 
 ## 📦 Sakoo\Framework\Core\Console

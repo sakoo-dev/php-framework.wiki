@@ -9612,9 +9612,9 @@ $httpServiceLoader->load($container);
 
 ```php
 // --- Contract
-public static function loadRoutes(Router $router, string $appDir): void
+public static function loadRoutes(Router $router): void
 // --- Usage
-HttpServiceLoader::loadRoutes($router, $appDir);
+HttpServiceLoader::loadRoutes($router);
 ```
 
 ## 📦 Sakoo\Framework\Core\Console

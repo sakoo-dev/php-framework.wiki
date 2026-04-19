@@ -23,7 +23,7 @@
 #### How to use the Class:
 
 ```php
-$fileLogger = new FileLogger(ClockInterface $clock);
+$fileLogger = new FileLogger(ClockInterface $clock, string $path);
 ```
 
 ### - `log` Function
@@ -1129,7 +1129,7 @@ File::open($storage, $path);
 
 
 
-<sub><sup>Returned by {@see Storage::readTail()} to replace the former unstructured array. Lines are in reverse-chronological order (newest first). </sup></sub>
+<sub><sup>Returned by Storage::readTail() to replace the former unstructured array. Lines are in reverse-chronological order (newest first). </sup></sub>
 
 
 
@@ -3339,7 +3339,7 @@ $parameterSet->resolve($parameters);
 
 
 
-<sub><sup>When the parameter carries a non-built-in type hint, the container is asked to resolve that type. When a default value is declared on the parameter, that default is returned as-is. When neither condition holds, a safe zero-value is synthesised from the parameter&#039;s type (empty string, 0, false, empty array, etc.), preventing reflection errors on optional infrastructure parameters that have no registered binding. </sup></sub>
+<sub><sup>When the parameter carries a non-built-in type hint, the container is asked to resolve that type. When a default value is declared on the parameter, that default is returned as-is. When neither condition holds, an UnresolvableParameterException is thrown — callers must either provide a binding or give the parameter a default. </sup></sub>
 
 
 
@@ -3355,7 +3355,7 @@ $parameter = new Parameter(Container $container);
 
 
 
-<sub><sup>Resolution priority: 1. Non-built-in typed parameters are resolved through the container. 2. Parameters with a declared default value return that default. 3. All other parameters receive a synthesised zero-value based on their type. </sup></sub>
+<sub><sup>Resolution priority: 1. Non-built-in typed parameters are resolved through the container. 2. Parameters with a declared default value return that default. 3. All other parameters throw UnresolvableParameterException. </sup></sub>
 
 
 
@@ -3366,6 +3366,8 @@ $parameter = new Parameter(Container $container);
 > @throws ClassNotInstantiableException
 
 > @throws ClassNotFoundException
+
+> @throws UnresolvableParameterException
 
 ```php
 // --- Contract
@@ -3667,7 +3669,7 @@ $markdown->get();
 #### How to use the Class:
 
 ```php
-$middlewarePipeline = new MiddlewarePipeline(RequestHandlerInterface $fallbackHandler, array $middleware);
+$middlewarePipeline = new MiddlewarePipeline(RequestHandlerInterface $fallbackHandler, array $middleware, int $index);
 ```
 
 ### - `pipe` Function
@@ -3700,118 +3702,162 @@ public function handle(ServerRequestInterface $request): ResponseInterface
 $middlewarePipeline->handle($request);
 ```
 
-## 📦 Sakoo\Framework\Core\Http\Transport\Swoole
-
-### 🟢 SwooleResponseEmitter
-
-<sub><sup>Emits a PSR-7 response through a Swoole HTTP response object. </sup></sub>
-
-
-
-<sub><sup>Translates status code, headers, and body from the immutable PSR-7 response into the Swoole response API. The Swoole response object is provided per-request by the Swoole HTTP server event loop. </sup></sub>
-
-
-
-#### How to use the Class:
-
-```php
-$swooleResponseEmitter = new SwooleResponseEmitter(Response $swooleResponse);
-```
-
-### - `emit` Function
-
-```php
-// --- Contract
-public function emit(ResponseInterface $response): void
-// --- Usage
-$swooleResponseEmitter->emit($response);
-```
-
-### 🟢 SwooleTransportRequest
-
-<sub><sup>Swoole transport request adapter. </sup></sub>
-
-
-
-<sub><sup>Converts a Swoole\Http\Request into a PSR-7 ServerRequest. </sup></sub>
-
-
-
-#### How to use the Class:
-
-```php
-$swooleTransportRequest = new SwooleTransportRequest(Request $swooleRequest);
-```
-
-### - `toPsrRequest` Function
-
-```php
-// --- Contract
-public function toPsrRequest(): ServerRequestInterface
-// --- Usage
-$swooleTransportRequest->toPsrRequest();
-```
-
-## 📦 Sakoo\Framework\Core\Http\Transport\Fpm
-
-### 🟢 FpmResponseEmitter
-
-<sub><sup>Emits a PSR-7 response via PHP-FPM&#039;s header() and output stream. </sup></sub>
-
-
-
-<sub><sup>Sends the status line, all headers, and the body content using standard PHP output functions. This emitter must only be used in FPM/CGI contexts where header() is available. </sup></sub>
-
-
-
-### - `emit` Function
-
-```php
-// --- Contract
-public function emit(ResponseInterface $response): void
-// --- Usage
-$fpmResponseEmitter->emit($response);
-```
-
-### 🟢 FpmTransportRequest
-
-<sub><sup>FPM transport request adapter. </sup></sub>
-
-
-
-<sub><sup>Reads PHP superglobals and php://input to assemble a PSR-7 ServerRequest. This is the only place in the framework that touches superglobals directly. </sup></sub>
-
-
-
-#### How to use the Class:
-
-```php
-$fpmTransportRequest = new FpmTransportRequest(array $server, array $get, array $post, array $cookies, array $files, string $body);
-```
-
-### - `fromGlobals` Function
-
-<sub><sup>Factory that captures the current PHP superglobal state. </sup></sub>
-
-
-
-```php
-// --- Contract
-public static function fromGlobals(): self
-// --- Usage
-FpmTransportRequest::fromGlobals();
-```
-
-### - `toPsrRequest` Function
-
-```php
-// --- Contract
-public function toPsrRequest(): ServerRequestInterface
-// --- Usage
-$fpmTransportRequest->toPsrRequest();
-```
-
 ## 📦 Sakoo\Framework\Core\Http
+
+### 🟢 StringStream
+
+<sub><sup>Read-only in-memory stream backed by a plain PHP string. </sup></sub>
+
+
+
+<sub><sup>Unlike Stream (which opens a php://temp resource for every body), StringStream performs zero syscalls and zero file-descriptor allocation. It is the preferred body carrier for all response objects whose content is already fully materialised as a string. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$stringStream = new StringStream(string $content);
+```
+
+### - `of` Function
+
+```php
+// --- Contract
+public static function of(string $content): self
+// --- Usage
+StringStream::of($content);
+```
+
+### - `close` Function
+
+```php
+// --- Contract
+public function close(): void
+// --- Usage
+$stringStream->close();
+```
+
+### - `detach` Function
+
+```php
+// --- Contract
+public function detach(): mixed
+// --- Usage
+$stringStream->detach();
+```
+
+### - `getSize` Function
+
+```php
+// --- Contract
+public function getSize(): int
+// --- Usage
+$stringStream->getSize();
+```
+
+### - `tell` Function
+
+```php
+// --- Contract
+public function tell(): int
+// --- Usage
+$stringStream->tell();
+```
+
+### - `eof` Function
+
+```php
+// --- Contract
+public function eof(): bool
+// --- Usage
+$stringStream->eof();
+```
+
+### - `isSeekable` Function
+
+```php
+// --- Contract
+public function isSeekable(): bool
+// --- Usage
+$stringStream->isSeekable();
+```
+
+### - `seek` Function
+
+> @throws \RuntimeException
+
+```php
+// --- Contract
+public function seek(int $offset, int $whence): void
+// --- Usage
+$stringStream->seek($offset, $whence);
+```
+
+### - `rewind` Function
+
+```php
+// --- Contract
+public function rewind(): void
+// --- Usage
+$stringStream->rewind();
+```
+
+### - `isWritable` Function
+
+```php
+// --- Contract
+public function isWritable(): bool
+// --- Usage
+$stringStream->isWritable();
+```
+
+### - `write` Function
+
+> @throws \RuntimeException
+
+```php
+// --- Contract
+public function write(string $string): int
+// --- Usage
+$stringStream->write($string);
+```
+
+### - `isReadable` Function
+
+```php
+// --- Contract
+public function isReadable(): bool
+// --- Usage
+$stringStream->isReadable();
+```
+
+### - `read` Function
+
+```php
+// --- Contract
+public function read(int $length): string
+// --- Usage
+$stringStream->read($length);
+```
+
+### - `getContents` Function
+
+```php
+// --- Contract
+public function getContents(): string
+// --- Usage
+$stringStream->getContents();
+```
+
+### - `getMetadata` Function
+
+```php
+// --- Contract
+public function getMetadata(string $key): mixed
+// --- Usage
+$stringStream->getMetadata($key);
+```
 
 ### 🟢 HttpRequest
 
@@ -4703,7 +4749,7 @@ $httpResponse->withoutHeader($name);
 
 ### - `withBody` Function
 
-<sub><sup>Sets the response body from a string. </sup></sub>
+<sub><sup>Sets the response body from a string using a zero-syscall StringStream. </sup></sub>
 
 
 
@@ -5960,46 +6006,404 @@ protected function getHeaderBag(): HeaderBag
 $serverRequest->getHeaderBag();
 ```
 
-## 📦 Sakoo\Framework\Core\Http\Router\Exceptions
+## 📦 Sakoo\Framework\Core\Http\Transport\Swoole
 
-### 🟥 RouteNotFoundException
+### 🟢 SwooleResponseEmitter
 
-<sub><sup>Thrown when no route matches the requested URI path (HTTP 404). </sup></sub>
+<sub><sup>Emits a PSR-7 response through a Swoole HTTP response object. </sup></sub>
 
 
 
-#### How to use the Class:
-
-```php
-$routeNotFoundException = new RouteNotFoundException(string $path);
-```
-
-### 🟥 MethodNotAllowedException
-
-<sub><sup>Thrown when a route exists for the path but not for the requested HTTP method (HTTP 405). Carries the list of methods that are allowed so the caller can populate the Allow response header. </sup></sub>
+<sub><sup>Translates status code, headers, and body from the immutable PSR-7 response into the Swoole response API. The Swoole response object is provided per-request by the Swoole HTTP server event loop. </sup></sub>
 
 
 
 #### How to use the Class:
 
 ```php
-$methodNotAllowedException = new MethodNotAllowedException(array $allowedMethods);
+$swooleResponseEmitter = new SwooleResponseEmitter(Response $swooleResponse);
 ```
 
-### - `getAllowedMethods` Function
+### - `emit` Function
 
-<sub><sup>@return HttpMethod[] </sup></sub>
+```php
+// --- Contract
+public function emit(ResponseInterface $response): void
+// --- Usage
+$swooleResponseEmitter->emit($response);
+```
+
+### 🟢 SwooleTransportRequest
+
+<sub><sup>Swoole transport request adapter. </sup></sub>
+
+
+
+<sub><sup>Converts a Swoole\Http\Request into a PSR-7 ServerRequest. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$swooleTransportRequest = new SwooleTransportRequest(Request $swooleRequest);
+```
+
+### - `toPsrRequest` Function
+
+```php
+// --- Contract
+public function toPsrRequest(): ServerRequestInterface
+// --- Usage
+$swooleTransportRequest->toPsrRequest();
+```
+
+## 📦 Sakoo\Framework\Core\Http\Transport\Fpm
+
+### 🟢 FpmResponseEmitter
+
+<sub><sup>Emits a PSR-7 response via PHP-FPM&#039;s header() and output stream. </sup></sub>
+
+
+
+<sub><sup>Sends the status line, all headers, and the body content using standard PHP output functions. This emitter must only be used in FPM/CGI contexts where header() is available. </sup></sub>
+
+
+
+### - `emit` Function
+
+```php
+// --- Contract
+public function emit(ResponseInterface $response): void
+// --- Usage
+$fpmResponseEmitter->emit($response);
+```
+
+### 🟢 FpmTransportRequest
+
+<sub><sup>FPM transport request adapter. </sup></sub>
+
+
+
+<sub><sup>Reads PHP superglobals and php://input to assemble a PSR-7 ServerRequest. This is the only place in the framework that touches superglobals directly. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$fpmTransportRequest = new FpmTransportRequest(array $server, array $get, array $post, array $cookies, array $files, string $body);
+```
+
+### - `fromGlobals` Function
+
+<sub><sup>Factory that captures the current PHP superglobal state. </sup></sub>
 
 
 
 ```php
 // --- Contract
-public function getAllowedMethods(): array
+public static function fromGlobals(): self
 // --- Usage
-$methodNotAllowedException->getAllowedMethods();
+FpmTransportRequest::fromGlobals();
+```
+
+### - `toPsrRequest` Function
+
+```php
+// --- Contract
+public function toPsrRequest(): ServerRequestInterface
+// --- Usage
+$fpmTransportRequest->toPsrRequest();
+```
+
+## 📦 Sakoo\Framework\Core\Http\Client
+
+### 🟢 SwooleHttpDriver
+
+<sub><sup>HttpDriverInterface adapter backed by Swoole\Coroutine\Http\Client. </sup></sub>
+
+
+
+<sub><sup>Wraps (does not subclass) the Swoole coroutine HTTP client. Parses the PSR-7 request URI to extract host, port, and path, forwards all headers, executes the request inside the running coroutine, and builds a PSR-7 Response via HttpFactory. </sup></sub>
+
+
+
+<sub><sup>Only used when PHP_SAPI === &#039;cli&#039; (Swoole server context). Never import this class in FPM-only code paths — always depend on HttpDriverInterface. </sup></sub>
+
+
+
+> @throws HttpClientException when the Swoole client returns statusCode -1
+
+<sub><sup>(connection refused or DNS failure) </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$swooleHttpDriver = new SwooleHttpDriver(HttpFactory $factory, float $timeout, array $defaultHeaders);
+```
+
+### - `send` Function
+
+<sub><sup>Sends the PSR-7 request through a Swoole coroutine HTTP client and returns a PSR-7 response. </sup></sub>
+
+
+
+> @throws HttpClientException
+
+```php
+// --- Contract
+public function send(RequestInterface $request): ResponseInterface
+// --- Usage
+$swooleHttpDriver->send($request);
+```
+
+### 🟢 HttpClient
+
+<sub><sup>PSR-compliant outbound HTTP client with an immutable fluent API. </sup></sub>
+
+
+
+<sub><sup>Delegates transport to the injected HttpDriverInterface so the same facade works under Swoole (SwooleHttpDriver) and PHP-FPM (StreamHttpDriver) without any change to call sites. </sup></sub>
+
+
+
+<sub><sup>Convenience methods (get, post, put, patch, delete) build a PSR-7 Request via HttpFactory and forward it to the driver. withTimeout() and withHeader() return new instances — this class is immutable. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$httpClient = new HttpClient(HttpDriverInterface $driver, HttpFactory $factory, float $timeout, array $headers);
+```
+
+### - `send` Function
+
+<sub><sup>Sends the given PSR-7 request and returns the PSR-7 response. </sup></sub>
+
+
+
+> @throws HttpClientException
+
+```php
+// --- Contract
+public function send(RequestInterface $request): ResponseInterface
+// --- Usage
+$httpClient->send($request);
+```
+
+### - `get` Function
+
+<sub><sup>Sends a GET request to $uri with optional extra headers. </sup></sub>
+
+
+
+<sub><sup>@param array&lt;string, string&gt; $headers </sup></sub>
+
+
+
+> @throws HttpClientException
+
+```php
+// --- Contract
+public function get(string $uri, array $headers): ResponseInterface
+// --- Usage
+$httpClient->get($uri, $headers);
+```
+
+### - `post` Function
+
+<sub><sup>Sends a POST request with $body to $uri. </sup></sub>
+
+
+
+<sub><sup>@param array&lt;string, string&gt; $headers </sup></sub>
+
+
+
+> @throws HttpClientException
+
+```php
+// --- Contract
+public function post(string $uri, string $body, array $headers): ResponseInterface
+// --- Usage
+$httpClient->post($uri, $body, $headers);
+```
+
+### - `put` Function
+
+<sub><sup>Sends a PUT request with $body to $uri. </sup></sub>
+
+
+
+<sub><sup>@param array&lt;string, string&gt; $headers </sup></sub>
+
+
+
+> @throws HttpClientException
+
+```php
+// --- Contract
+public function put(string $uri, string $body, array $headers): ResponseInterface
+// --- Usage
+$httpClient->put($uri, $body, $headers);
+```
+
+### - `patch` Function
+
+<sub><sup>Sends a PATCH request with $body to $uri. </sup></sub>
+
+
+
+<sub><sup>@param array&lt;string, string&gt; $headers </sup></sub>
+
+
+
+> @throws HttpClientException
+
+```php
+// --- Contract
+public function patch(string $uri, string $body, array $headers): ResponseInterface
+// --- Usage
+$httpClient->patch($uri, $body, $headers);
+```
+
+### - `delete` Function
+
+<sub><sup>Sends a DELETE request to $uri with optional extra headers. </sup></sub>
+
+
+
+<sub><sup>@param array&lt;string, string&gt; $headers </sup></sub>
+
+
+
+> @throws HttpClientException
+
+```php
+// --- Contract
+public function delete(string $uri, array $headers): ResponseInterface
+// --- Usage
+$httpClient->delete($uri, $headers);
+```
+
+### - `withTimeout` Function
+
+<sub><sup>Returns a new instance with the given timeout in seconds. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withTimeout(float $seconds): static
+// --- Usage
+$httpClient->withTimeout($seconds);
+```
+
+### - `withHeader` Function
+
+<sub><sup>Returns a new instance with $name: $value added to the default headers. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function withHeader(string $name, string $value): static
+// --- Usage
+$httpClient->withHeader($name, $value);
+```
+
+### 🟥 HttpClientException
+
+<sub><sup>Thrown when an outbound HTTP request fails at the transport layer. </sup></sub>
+
+
+
+<sub><sup>Carries the originating request so callers can inspect the URI, method, and headers when logging or retrying without re-constructing the context. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$httpClientException = new HttpClientException(string $message, RequestInterface $request, int $code, Throwable $previous);
+```
+
+### - `getRequest` Function
+
+<sub><sup>Returns the PSR-7 request that caused the failure. </sup></sub>
+
+
+
+```php
+// --- Contract
+public function getRequest(): RequestInterface
+// --- Usage
+$httpClientException->getRequest();
+```
+
+### 🟢 StreamHttpDriver
+
+<sub><sup>HttpDriverInterface adapter backed by stream_context_create + file_get_contents. </sup></sub>
+
+
+
+<sub><sup>Used under PHP-FPM where Swoole coroutines are unavailable. Supports all HTTP methods via the stream context &#039;method&#039; option. Parses the HTTP status line from $http_response_header after a successful file_get_contents call and builds a PSR-7 Response via HttpFactory. </sup></sub>
+
+
+
+> @throws HttpClientException when file_get_contents returns false
+
+#### How to use the Class:
+
+```php
+$streamHttpDriver = new StreamHttpDriver(HttpFactory $factory, float $timeout, array $defaultHeaders);
+```
+
+### - `send` Function
+
+<sub><sup>Sends the PSR-7 request using PHP stream contexts and returns a PSR-7 response. </sup></sub>
+
+
+
+> @throws HttpClientException
+
+```php
+// --- Contract
+public function send(RequestInterface $request): ResponseInterface
+// --- Usage
+$streamHttpDriver->send($request);
 ```
 
 ## 📦 Sakoo\Framework\Core\Http\Router
+
+### 🟢 ControllerActionHandler
+
+<sub><sup>Bridges a multi-action Controller method into a RequestHandlerInterface. </sup></sub>
+
+
+
+<sub><sup>The Router creates one instance per matched route dispatch and delegates to Controller::callAction(), keeping the anonymous-class allocation out of the hot path. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$controllerActionHandler = new ControllerActionHandler(Controller $controller, string $action);
+```
+
+### - `handle` Function
+
+```php
+// --- Contract
+public function handle(ServerRequestInterface $request): ResponseInterface
+// --- Usage
+$controllerActionHandler->handle($request);
+```
 
 ### 🟢 Route
 
@@ -6240,6 +6644,45 @@ $httpMethod = HttpMethod::from(string|int $value);
 $httpMethod = HttpMethod::tryFrom(string|int $value);
 ```
 
+## 📦 Sakoo\Framework\Core\Http\Router\Exceptions
+
+### 🟥 RouteNotFoundException
+
+<sub><sup>Thrown when no route matches the requested URI path (HTTP 404). </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$routeNotFoundException = new RouteNotFoundException(string $path);
+```
+
+### 🟥 MethodNotAllowedException
+
+<sub><sup>Thrown when a route exists for the path but not for the requested HTTP method (HTTP 405). Carries the list of methods that are allowed so the caller can populate the Allow response header. </sup></sub>
+
+
+
+#### How to use the Class:
+
+```php
+$methodNotAllowedException = new MethodNotAllowedException(array $allowedMethods);
+```
+
+### - `getAllowedMethods` Function
+
+<sub><sup>@return HttpMethod[] </sup></sub>
+
+
+
+```php
+// --- Contract
+public function getAllowedMethods(): array
+// --- Usage
+$methodNotAllowedException->getAllowedMethods();
+```
+
 ## 📦 Sakoo\Framework\Core\Finder
 
 ### 🟢 FileFinder
@@ -6252,11 +6695,11 @@ $httpMethod = HttpMethod::tryFrom(string|int $value);
 
 
 
-<sub><sup>- pattern()         — restricts results to filenames matching a glob (default: &#039;*&#039;). - ignoreVCS()       — skips directories used by common VCS systems (.git, .svn, .hg, .bzr). - ignoreVCSIgnored()— skips files that would be excluded by the nearest .gitignore. - ignoreDotFiles()  — skips any file or directory whose name begins with &#039;.&#039;. - limit()           — caps the number of returned results. </sup></sub>
+<sub><sup>- pattern()          — restricts results to filenames matching a glob (default: &#039;*&#039;). - ignoreVCS()        — skips directories used by common VCS systems (.git, .svn, .hg, .bzr). - ignoreVCSIgnored() — skips files that would be excluded by the nearest .gitignore. - ignoreDotFiles()   — skips any file or directory whose name begins with &#039;.&#039;. - limit()            — caps the number of returned results. </sup></sub>
 
 
 
-<sub><sup>Static path-guarding methods ({@see guard()}, {@see guardMany()}) validate and resolve filesystem paths to ensure they stay inside the project root, preventing path-traversal attacks (e.g. `../../etc/passwd`). </sup></sub>
+<sub><sup>Static path-guarding methods (guard(), guardMany()) validate and resolve filesystem paths to ensure they stay inside the project root, preventing path-traversal attacks (e.g. `../../etc/passwd`). </sup></sub>
 
 
 
@@ -6281,10 +6724,6 @@ $fileFinder = new FileFinder(string $path);
 
 
 <sub><sup>Resolution strategy: 1. Relative paths are prefixed with the project root. 2. realpath() is used when the target exists (catches symlink escapes). 3. For non-existent targets, the nearest existing parent is resolved with realpath() to catch symlink escapes before appending missing segments. 4. Manual normalisation strips `.` and `..` segments when no parent exists. 5. The resolved absolute path must start with the project root prefix. </sup></sub>
-
-
-
-<sub><sup>@param string $path relative or absolute filesystem path </sup></sub>
 
 
 
@@ -6391,7 +6830,7 @@ $fileFinder->limit($limit);
 
 ### - `isLimited` Function
 
-<sub><sup>Returns whether the result set was truncated by the configured limit. Only meaningful after calling find() or getFiles(). </sup></sub>
+<sub><sup>Returns whether a result limit is active (i.e. limit() was called with a positive value). Does not indicate whether the limit was actually reached. </sup></sub>
 
 
 
@@ -6404,7 +6843,7 @@ $fileFinder->isLimited();
 
 ### - `wasTruncated` Function
 
-<sub><sup>Returns whether the last find() call was truncated by the configured limit. Only meaningful after calling find() or getFiles(). </sup></sub>
+<sub><sup>Returns true when the last find() or getFiles() call was cut short because the result count reached the configured limit. </sup></sub>
 
 
 
@@ -6511,7 +6950,7 @@ $splFileObject->getNamespace();
 
 
 
-<sub><sup>- Lines starting with &#039;!&#039; negate a previous match (un-ignore). - Lines starting with &#039;/&#039; are rooted to the repository root. - Trailing &#039;/&#039; denotes a directory pattern. - Wildcards &#039;*&#039; and &#039;?&#039; are translated to their PCRE equivalents (.*  and .). - All other metacharacters are quoted via preg_quote. </sup></sub>
+<sub><sup>- Lines starting with &#039;!&#039; negate a previous match (un-ignore). - Lines starting with &#039;/&#039; are rooted to the repository root. - Trailing &#039;/&#039; denotes a directory pattern. - Wildcards &#039;*&#039; and &#039;?&#039; are translated to their PCRE equivalents (.* and .). - All other metacharacters are quoted via preg_quote. </sup></sub>
 
 
 
@@ -6544,6 +6983,14 @@ $gitIgnore->isIgnored($file);
 
 ### 🟢 Makefile
 
+<sub><sup>Parses a Makefile and exposes its targets with their recipe lines. </sup></sub>
+
+
+
+<sub><sup>Reads the file at construction time and builds a map of target name → recipe lines. Each line is a tab-indented shell command; leading tabs and @ prefixes are stripped so the strings contain the bare command text. </sup></sub>
+
+
+
 #### How to use the Class:
 
 ```php
@@ -6552,7 +6999,17 @@ $makefile = new Makefile(string $path);
 
 ### - `getTargets` Function
 
-<sub><sup>@return array&lt;string, string[]&gt;</sup></sub>
+<sub><sup>Returns all Makefile targets as a map of target name → recipe lines. </sup></sub>
+
+
+
+<sub><sup>Targets are discovered by scanning for lines matching `name:` at the start. Recipe lines (tab-indented) are collected until the next target definition. </sup></sub>
+
+
+
+<sub><sup>@return array&lt;string, string[]&gt; </sup></sub>
+
+
 
 ```php
 // --- Contract
@@ -9587,13 +10044,13 @@ $watcherLoader->load($container);
 
 
 
-<sub><sup>Wires the PSR-17 factory interfaces to HttpFactory and registers the Router as a singleton. After bindings are registered, discovers and loads route files from all app modules by scanning app/{Module}/routes.php. </sup></sub>
+<sub><sup>Wires the PSR-17 factory interfaces to HttpFactory, registers the Router as a singleton, and binds the HttpClient with the correct driver based on SAPI: SwooleHttpDriver under CLI (Swoole server) and StreamHttpDriver under FPM. </sup></sub>
 
 
 
 ### - `load` Function
 
-<sub><sup>Registers HTTP factory, router, and transport bindings, then loads route definitions from all app modules. </sup></sub>
+<sub><sup>Registers HTTP factory, router, transport, and outbound client bindings. </sup></sub>
 
 
 
